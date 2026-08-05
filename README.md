@@ -13,8 +13,45 @@ The objective of this project is to understand the complete deep learning workfl
 - Model training
 - Performance evaluation
 - Model serialization
+- Prediction on unseen images
 
 This project was developed as a learning exercise to gain practical experience with PyTorch and the fundamental concepts behind supervised image classification.
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Olivia029/mnist-image-classifier.git
+```
+
+Create a virtual environment:
+
+```bash
+python3 -m venv .venv
+```
+
+Activate it:
+
+**macOS / Linux**
+
+```bash
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the training script:
+
+```bash
+python src/train.py
+```
 
 ---
 
@@ -41,6 +78,9 @@ The implemented model is a simple feed-forward neural network composed of three 
 Input:
 
 784 neurons (28 × 28 pixels)
+
+Flatten
+   ↓
 
 Hidden layers:
 
@@ -107,7 +147,7 @@ Small fluctuations in accuracy are expected because the model is trained using s
 ```
 mnist-image-classifier/
 │
-├── data/
+├── data/ (after running the code for the first time)
 ├── models/
 │   └── model.pth
 │
@@ -116,6 +156,8 @@ mnist-image-classifier/
 │   ├── dataloader.py
 │   ├── model.py
 │   └── train.py
+|   └── predict.py
+|
 │
 ├── requirements.txt
 ├── README.md
