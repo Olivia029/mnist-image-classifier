@@ -3,8 +3,8 @@
 Examples:
     python src/predict.py                       # random image from the test set
     python src/predict.py --index 42            # a specific test image
-    python src/predict.py --image my_digit.png  # your own image
-    python src/predict.py --image my_digit.png --save results/prediction.png
+    python src/predict.py --image examples/digit_7.png  # example image
+    python src/predict.py --image path/to/your_digit.png --save prediction.png
 """
 
 import argparse
