@@ -51,8 +51,9 @@ python src/evaluate.py
 ```bash
 python src/predict.py                        # random image from the test set
 python src/predict.py --index 42             # a specific test image
-python src/predict.py --image my_digit.png   # your own image
-python src/predict.py --image my_digit.png --save prediction.png   # no display needed
+python src/predict.py --image examples/digit_7.png                          # example image in the repo
+python src/predict.py --image path/to/your_digit.png                         # your own image
+python src/predict.py --image examples/digit_7.png --save prediction.png     # no display needed
 ```
 
 For your own image, `predict.py` converts it to grayscale, inverts the colours if the background is light, crops the digit, resizes it to 20×20 and centres it by its centre of mass in a 28×28 frame, as in the original MNIST preprocessing. It prints and plots the predicted digit together with the softmax probability of each class.
@@ -159,6 +160,12 @@ These are the misclassified test images on which the model was most confident. S
 
 ### Prediction on a custom image
 
+A hand-drawn digit ([`examples/digit_7.png`](examples/digit_7.png)), black on white, not taken from MNIST:
+
+```bash
+python src/predict.py --image examples/digit_7.png
+```
+
 ![Prediction example](results/prediction_example.png)
 
 ---
@@ -168,6 +175,8 @@ These are the misclassified test images on which the model was most confident. S
 ```
 mnist-image-classifier/
 ├── data/                 # downloaded automatically (git-ignored)
+├── examples/
+│   └── digit_7.png       # hand-drawn digit for trying predict.py
 ├── models/
 │   └── model.pth         # checkpoint: weights + preprocessing flag
 ├── results/              # metrics (JSON) and figures used in this README
