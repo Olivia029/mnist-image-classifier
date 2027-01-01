@@ -81,7 +81,10 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         help="Save the figure to this path instead of opening a window.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.image and not args.image.is_file():
+        parser.error(f"image not found: {args.image}")
+    return args
 
 
 def main() -> None:
